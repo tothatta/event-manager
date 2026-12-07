@@ -42,6 +42,11 @@ return [
             'driver' => 'session',
             'provider' => 'users',
         ],
+
+        'api' => [
+            'driver' => 'passport',
+            'provider' => 'users',
+        ],
     ],
 
     /*
@@ -113,5 +118,26 @@ return [
     */
 
     'password_timeout' => env('AUTH_PASSWORD_TIMEOUT', 10800),
+
+    /*
+    |--------------------------------------------------------------------------
+    | OAuth 2.0 (Laravel Passport)
+    |--------------------------------------------------------------------------
+    |
+    | The API issues access tokens with Passport's password grant. The grant is
+    | requested by the backend itself (see App\Services\Auth\AuthService) with
+    | a public password grant client, created with:
+    |
+    |     php artisan passport:client --password --public --provider=users
+    |
+    | Token lifetimes are expressed in minutes.
+    |
+    */
+
+    'passport' => [
+        'password_client_id' => env('PASSPORT_PASSWORD_CLIENT_ID'),
+        'access_token_ttl' => (int) env('PASSPORT_ACCESS_TOKEN_TTL', 60),
+        'refresh_token_ttl' => (int) env('PASSPORT_REFRESH_TOKEN_TTL', 20160),
+    ],
 
 ];

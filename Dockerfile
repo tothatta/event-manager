@@ -28,7 +28,8 @@ RUN docker-php-ext-install -j2 \
     bcmath \
     gd \
     zip \
-    intl
+    intl \
+    sodium
 
 # Cleanup
 RUN apt-get clean && rm -rf /var/lib/apt/lists/*
