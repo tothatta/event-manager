@@ -32,9 +32,9 @@ async function submit() {
 </script>
 
 <template>
-    <div class="row justify-content-center">
+    <div class="row justify-content-center mt-4">
         <div class="col-md-6 col-lg-4">
-            <BCard title="Log in">
+            <BCard title="Log in" class="p-2">
                 <BAlert :model-value="route.query.reset === '1'" variant="success">
                     Your password has been reset. You can now log in.
                 </BAlert>

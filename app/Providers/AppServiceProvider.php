@@ -21,6 +21,8 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        Passport::$validateKeyPermissions = ! $this->app->environment('local');
+
         Passport::enablePasswordGrant();
         Passport::tokensExpireIn(now()->addMinutes(config('auth.passport.access_token_ttl')));
         Passport::refreshTokensExpireIn(now()->addMinutes(config('auth.passport.refresh_token_ttl')));
