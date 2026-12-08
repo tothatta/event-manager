@@ -22,14 +22,12 @@ RUN docker-php-ext-configure gd \
 # PHP extensions
 RUN docker-php-ext-install -j2 \
     pdo_mysql \
-    mbstring \
     exif \
     pcntl \
     bcmath \
     gd \
     zip \
-    intl \
-    sodium
+    intl
 
 # Cleanup
 RUN apt-get clean && rm -rf /var/lib/apt/lists/*

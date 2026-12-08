@@ -30,9 +30,9 @@ async function submit() {
 </script>
 
 <template>
-    <div class="row justify-content-center">
+    <div class="row justify-content-center mt-4">
         <div class="col-md-6 col-lg-4">
-            <BCard title="Forgot password">
+            <BCard title="Forgot password" class="p-2">
                 <BAlert :model-value="!!message" variant="success">{{ message }}</BAlert>
                 <BAlert :model-value="!!error" variant="danger">{{ error }}</BAlert>
 
