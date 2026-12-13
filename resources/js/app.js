@@ -10,13 +10,16 @@ import App from './App.vue';
 import router from './router';
 import { useAuthStore } from './features/auth/authStore';
 import { onUnauthorized } from './shared/http';
+import { configureEcho } from '@laravel/echo-vue';
+
+configureEcho({
+    broadcaster: 'reverb',
+});
 
 const app = createApp(App);
 const pinia = createPinia();
 
 app.use(pinia).use(router).use(createBootstrap());
-
-// When the API rejects the token (expired / blacklisted), drop the session and go to the login page.
 onUnauthorized(() => {
     useAuthStore(pinia).clear();
     router.push({ name: 'login' });

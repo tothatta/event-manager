@@ -2,6 +2,7 @@ import { createRouter, createWebHistory } from 'vue-router';
 
 import { useAuthStore } from '../features/auth/authStore';
 import EventsIndex from '@/features/events/Index.vue';
+import HelpdeskIndex from '@/features/helpdesk/Index.vue';
 import DashboardIndex from '@/features/dashboard/Index.vue';
 import NotFoundView from '../features/404/NotFoundView.vue';
 import LoginView from '../features/auth/LoginView.vue';
@@ -16,6 +17,7 @@ const router = createRouter({
         { path: '/forgot-password', name: 'forgot-password', component: ForgotPasswordView, meta: { guestOnly: true } },
         { path: '/reset-password', name: 'reset-password', component: ResetPasswordView, meta: { guestOnly: true } },
         { path: '/events', name: 'events', component: EventsIndex, meta: { requiresAuth: true } },
+        { path: '/helpdesk', name: 'helpdesk', component: HelpdeskIndex, meta: { requiresAuth: true } },
         { path: '/:pathMatch(.*)*', name: 'not-found', component: NotFoundView },
     ],
 });

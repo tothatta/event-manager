@@ -1,6 +1,6 @@
 <script setup>
 import { useRouter } from 'vue-router';
-import { BButton, BContainer, BNavbar, BNavbarBrand, BNavbarNav, BNavItem } from 'bootstrap-vue-next';
+import {BBadge, BButton, BContainer, BNavbar, BNavbarBrand, BNavbarNav, BNavItem} from 'bootstrap-vue-next';
 
 import { useAuthStore } from './features/auth/authStore';
 
@@ -20,6 +20,12 @@ async function logout() {
             <BNavbarNav v-if="auth.isAuthenticated" class="flex-row gap-2">
                 <BNavItem to="/">Home</BNavItem>
                 <BNavItem to="/events">Events</BNavItem>
+                <BNavItem to="/helpdesk">
+                    Helpdesk
+                    <BBadge variant="danger" v-if="auth.user && auth.user.unread_messages_count">
+                        {{ auth.user.unread_messages_count }}
+                    </BBadge>
+                </BNavItem>
             </BNavbarNav>
             <div v-if="auth.isAuthenticated" class="ms-auto d-flex align-items-center gap-3 text-light flex-nowrap text-nowrap">
                 <span v-if="auth.user" class="small fw-medium">{{ auth.user.name }}</span>

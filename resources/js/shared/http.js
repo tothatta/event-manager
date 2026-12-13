@@ -19,7 +19,7 @@ export const tokenStorage = {
 const config = { baseURL: '/api', headers: { Accept: 'application/json' } };
 
 const http = axios.create(config);
-// Separate instance without interceptors, used for the refresh call itself.
+
 const bare = axios.create(config);
 
 http.interceptors.request.use((request) => {
@@ -48,11 +48,6 @@ function refreshTokens() {
     return refreshing;
 }
 
-/**
- * When a request fails with 401 the access token has expired or was revoked:
- * try to get a new one with the refresh token and replay the request once.
- * If that is not possible, `callback` is called so the app can log the user out.
- */
 export function onUnauthorized(callback) {
     http.interceptors.response.use(
         (response) => response,
