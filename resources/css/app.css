@@ -8,6 +8,14 @@
     --bs-border-color: #e2e8f0;
     --bs-link-color: #2563eb;
     --bs-link-hover-color: #1d4ed8;
+    --dp-background-color: #ffffff;
+}
+
+.form-control,
+.form-control:focus,
+.form-select,
+.form-select:focus {
+    background-color: #ffffff;
 }
 
 .app-navbar {

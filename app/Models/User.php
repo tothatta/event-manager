@@ -34,6 +34,11 @@ class User extends Authenticatable implements OAuthenticatable
         ];
     }
 
+    public function isSuperAdmin()
+    {
+        return $this->role->name === 'SuperAdmin';
+    }
+
     /**
      * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
      */
@@ -48,5 +53,13 @@ class User extends Authenticatable implements OAuthenticatable
     public function role()
     {
         return $this->belongsTo(Role::class);
+    }
+
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany
+     */
+    public function events()
+    {
+        return $this->hasMany(Event::class);
     }
 }

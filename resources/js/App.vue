@@ -19,6 +19,7 @@ async function logout() {
             <BNavbarBrand to="/" class="fw-semibold mb-0 text-nowrap">Event Manager</BNavbarBrand>
             <BNavbarNav v-if="auth.isAuthenticated" class="flex-row gap-2">
                 <BNavItem to="/">Home</BNavItem>
+                <BNavItem to="/events">Events</BNavItem>
             </BNavbarNav>
             <div v-if="auth.isAuthenticated" class="ms-auto d-flex align-items-center gap-3 text-light flex-nowrap text-nowrap">
                 <span v-if="auth.user" class="small fw-medium">{{ auth.user.name }}</span>

@@ -7,10 +7,16 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\Concerns\SetsUpPassport;
 use Tests\TestCase;
 
+/**
+ *
+ */
 class AuthTest extends TestCase
 {
     use RefreshDatabase, SetsUpPassport;
 
+    /**
+     * @return void
+     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -18,6 +24,9 @@ class AuthTest extends TestCase
         $this->setUpPassport();
     }
 
+    /**
+     * @return void
+     */
     public function test_user_can_log_in_and_receives_oauth_tokens(): void
     {
         User::factory()->create(['email' => 'jane@example.com', 'password' => 'Secret123']);
@@ -32,6 +41,9 @@ class AuthTest extends TestCase
             ->assertJsonPath('token_type', 'bearer');
     }
 
+    /**
+     * @return void
+     */
     public function test_login_fails_with_wrong_password(): void
     {
         User::factory()->create(['email' => 'jane@example.com', 'password' => 'Secret123']);
@@ -42,6 +54,9 @@ class AuthTest extends TestCase
         ])->assertUnauthorized();
     }
 
+    /**
+     * @return void
+     */
     public function test_login_validates_input(): void
     {
         $this->postJson('/api/auth/login', [])
@@ -49,6 +64,9 @@ class AuthTest extends TestCase
             ->assertJsonValidationErrors(['email', 'password']);
     }
 
+    /**
+     * @return void
+     */
     public function test_registration_is_not_available(): void
     {
         $this->postJson('/api/auth/register', [
@@ -58,11 +76,17 @@ class AuthTest extends TestCase
         ])->assertNotFound();
     }
 
+    /**
+     * @return void
+     */
     public function test_me_requires_authentication(): void
     {
         $this->getJson('/api/auth/me')->assertUnauthorized();
     }
 
+    /**
+     * @return void
+     */
     public function test_me_returns_the_authenticated_user(): void
     {
         $user = User::factory()->create(['password' => 'Secret123']);
@@ -75,6 +99,9 @@ class AuthTest extends TestCase
             ->assertJsonMissingPath('data.password');
     }
 
+    /**
+     * @return void
+     */
     public function test_refresh_token_returns_a_new_token_pair(): void
     {
         $user = User::factory()->create(['password' => 'Secret123']);
@@ -88,6 +115,9 @@ class AuthTest extends TestCase
         $this->assertNotSame($tokens['refresh_token'], $response->json('refresh_token'));
     }
 
+    /**
+     * @return void
+     */
     public function test_a_refresh_token_can_only_be_used_once(): void
     {
         $user = User::factory()->create(['password' => 'Secret123']);
@@ -98,11 +128,17 @@ class AuthTest extends TestCase
         $this->postJson('/api/auth/refresh', ['refresh_token' => $tokens['refresh_token']])->assertUnauthorized();
     }
 
+    /**
+     * @return void
+     */
     public function test_refresh_fails_with_an_invalid_refresh_token(): void
     {
         $this->postJson('/api/auth/refresh', ['refresh_token' => 'garbage'])->assertUnauthorized();
     }
 
+    /**
+     * @return void
+     */
     public function test_logout_revokes_the_access_and_refresh_tokens(): void
     {
         $user = User::factory()->create(['password' => 'Secret123']);
