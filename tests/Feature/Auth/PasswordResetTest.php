@@ -11,10 +11,16 @@ use Illuminate\Support\Facades\Password;
 use Tests\Concerns\SetsUpPassport;
 use Tests\TestCase;
 
+/**
+ *
+ */
 class PasswordResetTest extends TestCase
 {
     use RefreshDatabase, SetsUpPassport;
 
+    /**
+     * @return void
+     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -22,6 +28,10 @@ class PasswordResetTest extends TestCase
         $this->setUpPassport();
     }
 
+    /**
+     * @return void
+     * @throws \Exception
+     */
     public function test_reset_link_is_sent_to_existing_user(): void
     {
         Notification::fake();
@@ -38,6 +48,9 @@ class PasswordResetTest extends TestCase
         });
     }
 
+    /**
+     * @return void
+     */
     public function test_unknown_email_gets_the_same_response(): void
     {
         Notification::fake();
@@ -49,6 +62,9 @@ class PasswordResetTest extends TestCase
         Notification::assertNothingSent();
     }
 
+    /**
+     * @return void
+     */
     public function test_password_can_be_reset_with_a_valid_token(): void
     {
         $user = User::factory()->create();
@@ -69,6 +85,9 @@ class PasswordResetTest extends TestCase
         ])->assertOk();
     }
 
+    /**
+     * @return void
+     */
     public function test_reset_fails_with_an_invalid_token(): void
     {
         $user = User::factory()->create();
@@ -81,6 +100,9 @@ class PasswordResetTest extends TestCase
         ])->assertUnprocessable()->assertJsonValidationErrors(['email']);
     }
 
+    /**
+     * @return void
+     */
     public function test_reset_requires_a_strong_confirmed_password(): void
     {
         $user = User::factory()->create();
