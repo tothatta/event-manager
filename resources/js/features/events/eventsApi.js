@@ -1,5 +1,4 @@
 import http from '../../shared/http';
-
 export const eventsApi = {
     list: ({ title = '', eventDate = '', page = 1 } = {}) => {
         const params = { page };
