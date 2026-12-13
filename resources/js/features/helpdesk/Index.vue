@@ -150,7 +150,7 @@ onUnmounted(() => {
         </BRow>
 
         <BRow>
-            <BCol col s="12" class="mb-4 text-end">
+            <BCol col s="12" class="mb-4 text-end" v-if="auth.user && auth.user.role_name != 'SuperAdmin'">
                 <BButton variant="success" @click="createNewTicket()">New support ticket</BButton>
             </BCol>
         </BRow>

@@ -21,6 +21,7 @@ class UserResource extends JsonResource
             'name' => $this->name,
             'email' => $this->email,
             'unread_messages_count' => $this->getUnreadMessagesCountAttribute(),
+            'role_name' => $this->role->name
         ];
     }
 }
